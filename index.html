@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f6f8" />
+    <title>ColdChain Monitor</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .fatal-error {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: #f4f7f8;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 24px;
+        color: #334c57;
+      }
+      .fatal-error strong {
+        font:
+          700 18px Manrope,
+          sans-serif;
+      }
+      .fatal-error span {
+        font-size: 12px;
+        color: #7f8f97;
+        margin: 9px 0 16px;
+      }
+      .fatal-error button {
+        border: 0;
+        border-radius: 6px;
+        background: #244d56;
+        color: #fff;
+        padding: 9px 14px;
+        font-size: 11px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#dashboard" aria-label="ColdChain home">
+          <span class="brand-mark"
+            ><svg viewBox="0 0 40 40" aria-hidden="true">
+              <path
+                d="M20 5v30M7 12.5l26 15M33 12.5l-26 15M20 5l3.2 5.6M20 5l-3.2 5.6M20 35l3.2-5.6M20 35l-3.2-5.6M7 12.5l6.4.2M7 12.5l2 5.8M33 12.5l-6.4.2M33 12.5l-2 5.8M7 27.5l6.4-.2M7 27.5l2-5.8M33 27.5l-6.4-.2M33 27.5l-2-5.8"
+              /></svg
+          ></span>
+          <span class="brand-name">coldchain<span>MONITOR</span></span>
+        </a>
+        <p class="nav-label">WORKSPACE</p>
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="dashboard">
+            <span class="nav-icon">⌂</span> Overview
+          </button>
+          <button class="nav-item" data-view="shipments">
+            <span class="nav-icon">▤</span> Shipments
+            <span class="nav-count" id="shipment-nav-count">0</span>
+          </button>
+          <button class="nav-item" data-view="alerts">
+            <span class="nav-icon">◉</span> Alerts
+            <span class="nav-count alert-count" id="alert-nav-count">0</span>
+          </button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="sensor-card">
+            <div class="sensor-orbit"><span></span><i></i></div>
+            <div>
+              <strong>All systems normal</strong
+              ><small>Sensor network online</small>
+            </div>
+            <span class="online-dot"></span>
+          </div>
+          <div class="profile">
+            <div class="avatar">LM</div>
+            <div>
+              <strong>Logistics team</strong><small>Operations workspace</small>
+            </div>
+            <span class="profile-more">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="mobile-brand">
+            <span class="brand-mark"
+              ><svg viewBox="0 0 40 40" aria-hidden="true">
+                <path
+                  d="M20 5v30M7 12.5l26 15M33 12.5l-26 15M20 5l3.2 5.6M20 5l-3.2 5.6M20 35l3.2-5.6M20 35l-3.2-5.6M7 12.5l6.4.2M7 12.5l2 5.8M33 12.5l-6.4.2M33 12.5l-2 5.8M7 27.5l6.4-.2M7 27.5l2-5.8M33 27.5l-6.4-.2M33 27.5l-2-5.8"
+                /></svg
+            ></span>
+            ColdChain
+          </div>
+          <div class="breadcrumb">
+            <span>Workspace</span><b>/</b
+            ><strong id="breadcrumb-view">Overview</strong>
+          </div>
+          <div class="topbar-right">
+            <div class="live-pill">
+              <span class="pulse"></span> Live monitoring
+            </div>
+            <button
+              class="icon-button"
+              id="help-button"
+              aria-label="About this demo"
+              title="About this demo"
+            >
+              ?
+            </button>
+          </div>
+        </header>
+        <nav class="mobile-nav" aria-label="Mobile navigation">
+          <button class="mobile-nav-item active" data-view="dashboard">
+            <span>⌂</span>Overview
+          </button>
+          <button class="mobile-nav-item" data-view="shipments">
+            <span>▤</span>Shipments
+          </button>
+          <button class="mobile-nav-item" data-view="alerts">
+            <span>◉</span>Alerts
+          </button>
+        </nav>
+
+        <section class="page-heading">
+          <div>
+            <p class="eyebrow" id="today-label">TUESDAY, DECEMBER 2, 2026</p>
+            <h1 id="page-title">
+              Good morning, team <span class="wave">✳</span>
+            </h1>
+            <p id="page-subtitle">
+              Here’s what’s happening across your cold chain today.
+            </p>
+          </div>
+          <button class="primary-button" id="simulate-button">
+            <span class="button-spark">✦</span> Simulate reading
+          </button>
+        </section>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <section class="view-panel" id="dashboard-view">
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">Active shipments</span
+                ><span class="stat-icon blue-icon">↗</span>
+              </div>
+              <div class="stat-value" id="total-stat">—</div>
+              <div class="stat-foot">
+                <span class="stat-dot blue-dot"></span
+                ><span>Across your network</span>
+              </div>
+              <div class="stat-decoration cube-decoration"></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">Temperature violations</span
+                ><span class="stat-icon amber-icon">⌁</span>
+              </div>
+              <div class="stat-value" id="violation-stat">—</div>
+              <div class="stat-foot">
+                <span class="stat-dot amber-dot"></span
+                ><span>Shipments need attention</span>
+              </div>
+              <div class="stat-decoration ring-decoration"></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top">
+                <span class="stat-label">Unresolved alerts</span
+                ><span class="stat-icon red-icon">!</span>
+              </div>
+              <div class="stat-value" id="unresolved-stat">—</div>
+              <div class="stat-foot">
+                <span class="stat-dot red-dot"></span
+                ><span>Awaiting your response</span>
+              </div>
+              <div class="stat-decoration pulse-decoration"></div>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel shipment-panel">
+              <div class="panel-heading">
+                <div>
+                  <div class="title-line">
+                    <h2>Shipment overview</h2>
+                    <span class="count-badge" id="shipment-count-badge">0</span>
+                  </div>
+                  <p>Temperature status across active shipments</p>
+                </div>
+                <button class="text-button" data-go="shipments">
+                  View all <span>→</span>
+                </button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>SHIPMENT</th>
+                      <th>ROUTE</th>
+                      <th>TEMPERATURE</th>
+                      <th>STATUS</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="shipment-rows"></tbody>
+                </table>
+              </div>
+              <div class="mobile-shipment-list" id="mobile-shipment-list"></div>
+              <div class="panel-footer">
+                <span
+                  ><span class="online-dot"></span> Updating from simulated
+                  sensor data</span
+                ><span id="last-updated">Just now</span>
+              </div>
+            </section>
+            <section class="panel alerts-panel">
+              <div class="panel-heading">
+                <div>
+                  <div class="title-line">
+                    <h2>Needs attention</h2>
+                    <span class="count-badge warning-badge" id="attention-count"
+                      >0</span
+                    >
+                  </div>
+                  <p>Temperature excursions to review</p>
+                </div>
+                <button
+                  class="more-button"
+                  data-go="alerts"
+                  aria-label="View all alerts"
+                >
+                  ···
+                </button>
+              </div>
+              <div class="alert-list" id="attention-list"></div>
+              <div class="empty-state hidden" id="no-attention">
+                <div class="empty-illustration">✓</div>
+                <strong>All clear for now</strong
+                ><span>No active alerts need your attention.</span>
+              </div>
+              <button class="panel-link" data-go="alerts">
+                Open alert center <span>→</span>
+              </button>
+            </section>
+          </div>
+          <section class="bottom-banner">
+            <div class="banner-copy">
+              <span class="banner-kicker">COLD CHAIN, UNDER CONTROL</span>
+              <h2>Every degree matters.</h2>
+              <p>
+                Stay ahead of temperature shifts and keep every delivery in its
+                safe zone.
+              </p>
+              <button class="banner-link" data-go="shipments">
+                Explore shipments <span>→</span>
+              </button>
+            </div>
+            <div class="banner-scene" aria-hidden="true">
+              <div class="scene-glow"></div>
+              <div class="scene-cube cube-back"></div>
+              <div class="scene-cube cube-front"><span>❄</span></div>
+              <div class="scene-ring"></div>
+              <div class="scene-spark spark-one">✦</div>
+              <div class="scene-spark spark-two">✧</div>
+              <div class="scene-spark spark-three">·</div>
+              <div class="scene-floor"></div>
+            </div>
+          </section>
+        </section>
+
+        <section class="view-panel hidden" id="shipments-view">
+          <div class="panel page-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>All shipments</h2>
+                <p>Monitor current conditions and shipment history.</p>
+              </div>
+              <div class="search-wrap">
+                <span>⌕</span
+                ><input
+                  type="search"
+                  id="shipment-search"
+                  placeholder="Search shipments"
+                  aria-label="Search shipments"
+                />
+              </div>
+            </div>
+            <div class="filter-row" id="shipment-filters">
+              <button class="filter-chip selected" data-filter="all">
+                All shipments</button
+              ><button class="filter-chip" data-filter="normal">Normal</button
+              ><button class="filter-chip" data-filter="warning">Warning</button
+              ><button class="filter-chip" data-filter="critical">
+                Critical
+              </button>
+            </div>
+            <div id="all-shipments-list" class="all-shipments-grid"></div>
+          </div>
+        </section>
+
+        <section class="view-panel hidden" id="alerts-view">
+          <div class="panel page-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>Alert center</h2>
+                <p>Review, acknowledge, and resolve temperature excursions.</p>
+              </div>
+              <div class="alert-summary">
+                <span class="online-dot"></span
+                ><span id="alert-summary-text">All caught up</span>
+              </div>
+            </div>
+            <div class="filter-row" id="alert-filters">
+              <button class="filter-chip selected" data-filter="open">
+                Open</button
+              ><button class="filter-chip" data-filter="Acknowledged">
+                Acknowledged</button
+              ><button class="filter-chip" data-filter="Resolved">
+                Resolved</button
+              ><button class="filter-chip" data-filter="all">All alerts</button>
+            </div>
+            <div id="all-alerts-list" class="full-alert-list"></div>
+            <div class="empty-state hidden" id="no-alerts">
+              <div class="empty-illustration">✓</div>
+              <strong>No alerts here</strong
+              ><span>There’s nothing to show in this view.</span>
+            </div>
+          </div>
+        </section>
+        <footer class="app-footer">
+          <span>ColdChain Monitor <b>·</b> Training demo</span
+          ><span>Temperature readings in °C</span>
+        </footer>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="detail-modal" role="presentation">
+      <section
+        class="detail-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+      >
+        <button class="modal-close" id="modal-close" aria-label="Close details">
+          ×
+        </button>
+        <div id="modal-content"></div>
+      </section>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
